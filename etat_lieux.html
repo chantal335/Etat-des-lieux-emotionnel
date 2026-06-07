@@ -1,95 +1,746 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>État des lieux + Boucles – L'Essence de Soi en Jeu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vert: #3a6b3e;
+    --terra: #a0522d;
+    --or: #d4a843;
+    --cognac: #b5652a;
+    --sable: #f5efe4;
+    --rouge: #c0392b;
+    --violet: #8b7bb5;
+    --ciel: #7eb8c4;
+    --sauge: #7a9e6f;
+  }
 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-L'Essence de Soi en Jeu
-Mon état des lieux émotionnel
-◈
+  body {
+    background: var(--sable);
+    font-family: 'Jost', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+  }
 
-Diagnostic · Fitness Émotionnel · Autonomie Intérieure
-✦ Mes muscles émotionnels
+  /* ─── HEADER ─── */
+  header { text-align: center; margin-bottom: 40px; }
 
-Pour chaque émotion, évalue ton niveau ressenti aujourd'hui, de 0 à 10.
-Enthousiasmeénergie yin · féminine
-012345678910
-5
-Certitudeje sais où je vais
-012345678910
-5
-Déterminationénergie yang · masculine
-012345678910
-5
-Joieémotion noble · état gamma
-012345678910
-5
-Dépassementsortir de sa zone
-012345678910
-5
-Fiertésocle de la pyramide
-012345678910
-5
-Estime de soiamour et respect de soi
-012345678910
-5
-Confiance en soitraverser le jugement
-012345678910
-5
-Persévérancetenir dans la durée
-012345678910
-5
-Sérénitéémotion yin · mental au repos
-012345678910
-5
-Calmecœur ouvert · foi en la vie
-012345678910
-5
-Inspirationcanal relié à l'âme
-012345678910
-5
-Plénitudeétat de grâce intérieure
-012345678910
-5
-Gratitudetaux vibratoire maximum
-012345678910
-5
-✦ Mes émotions à transformer
+  .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px; letter-spacing: 0.38em;
+    color: var(--cognac); text-transform: uppercase;
+    font-weight: 300; margin-bottom: 10px;
+  }
 
-Ces émotions sont des informations, pas des vérités.
-Colèreénergie mal dirigée
-012345678910
-5
-Ressentimentcolère retenue
-012345678910
-5
-Frustrationbesoin non entendu
-012345678910
-5
-Anxiétépeur projetée
-012345678910
-5
-Culpabilitéregard sévère sur soi
-012345678910
-5
-Honteje ne suis pas assez
-012345678910
-5
-Tristesseperte · deuil
-012345678910
-5
-Se sous-estimeridentité blessée
-012345678910
-5
-Peurpivot · signal de protection
-012345678910
-5
-Impuissancepivot · perte de contrôle
-012345678910
-5
-Incapacité à se sentir aimélien · blessure de réception
-012345678910
-5
-Incapacité à aimerlien · blessure de don
-012345678910
-5
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4.5vw, 50px);
+    font-weight: 300; color: var(--vert); line-height: 1.1;
+  }
+  h1 em { font-style: italic; color: var(--terra); }
 
-"Kiffe ta vie avant qu'elle ne te quitte."
+  .subtitle {
+    margin-top: 8px; font-size: 11px; font-weight: 300;
+    letter-spacing: 0.28em; color: #8a7060; text-transform: uppercase;
+  }
 
-L'Essence de Soi en Jeu · Chantal Brochard · Coach
+  .ornament {
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; margin: 14px auto 0; width: fit-content;
+  }
+  .ornament::before, .ornament::after {
+    content: ''; width: 50px; height: 1px; background: var(--or); opacity: 0.7;
+  }
+  .ornament span { color: var(--or); font-size: 15px; }
+
+  /* ─── TABS ─── */
+  .tabs {
+    display: flex; justify-content: center; gap: 0;
+    max-width: 500px; margin: 0 auto 36px;
+    border: 1px solid rgba(160,82,45,.25);
+    border-radius: 3px; overflow: hidden;
+  }
+
+  .tab-btn {
+    flex: 1; padding: 12px 16px;
+    background: white; border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px; font-weight: 400;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: #9a8070; cursor: pointer;
+    transition: all 0.25s;
+    border-right: 1px solid rgba(160,82,45,.15);
+  }
+  .tab-btn:last-child { border-right: none; }
+  .tab-btn.active {
+    background: var(--vert); color: white;
+  }
+  .tab-btn:hover:not(.active) { background: #f0e8dc; }
+
+  /* ─── PANELS ─── */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ─── SLIDERS ─── */
+  .section-block { max-width: 820px; margin: 0 auto 40px; }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(17px, 2.2vw, 22px);
+    font-weight: 400; letter-spacing: 0.05em;
+    margin-bottom: 4px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 1px;
+    background: currentColor; opacity: 0.2;
+  }
+
+  .section-intro {
+    font-size: 12px; font-weight: 300; color: #9a8070;
+    font-style: italic; margin-bottom: 20px; letter-spacing: 0.05em;
+  }
+
+  .emotion-row {
+    display: grid;
+    grid-template-columns: 185px 1fr 36px;
+    align-items: center; gap: 14px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(160,82,45,.08);
+  }
+
+  .emotion-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(14px, 1.7vw, 16px);
+    font-weight: 400; color: var(--label-color, #5a4535);
+    padding-left: 4px;
+  }
+  .emotion-label .sub {
+    display: block; font-size: 9px; font-weight: 300;
+    font-style: italic; color: #b09080;
+    font-family: 'Jost', sans-serif; letter-spacing: 0.04em;
+  }
+
+  input[type=range] {
+    -webkit-appearance: none; width: 100%; height: 4px;
+    border-radius: 2px; outline: none; cursor: pointer;
+    background: linear-gradient(to right,
+      var(--track-color) 0%,
+      var(--track-color) var(--val, 50%),
+      #e0d5c5 var(--val, 50%), #e0d5c5 100%);
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--track-color);
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(0,0,0,.2);
+    transition: transform 0.15s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+  .ticks {
+    display: flex; justify-content: space-between;
+    width: 100%; margin-top: 2px; padding: 0 2px;
+  }
+  .ticks span { font-size: 8px; color: #c0b0a0; font-weight: 300; }
+
+  .score-badge {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px; font-weight: 600;
+    color: var(--track-color); min-width: 32px; text-align: right;
+  }
+
+  .voir-boucles-btn {
+    display: block; margin: 32px auto 0;
+    background: var(--vert); color: white;
+    border: none; border-radius: 50px;
+    padding: 13px 32px;
+    font-family: 'Jost', sans-serif; font-size: 12px;
+    font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(58,107,62,.3);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .voir-boucles-btn:hover { background: #2e5532; transform: translateY(-2px); }
+
+  /* ─── BOUCLES PANEL ─── */
+  .boucles-scene {
+    max-width: 900px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(12px, 3vw, 32px); flex-wrap: wrap;
+    flex-direction: column;
+    padding: 10px 0 30px;
+  }
+
+  .boucle-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+  .boucle-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 2vw, 21px);
+    font-weight: 600; text-align: center;
+  }
+  .boucle-title.mal { color: #1a1a1a; }
+  .boucle-title.bien { color: var(--vert); }
+
+  .boucle-score {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(13px, 1.6vw, 16px);
+    font-weight: 300; font-style: italic;
+    text-align: center; color: #9a8070;
+  }
+
+  canvas.boucle-canvas {
+    width: clamp(280px, 42vw, 420px);
+    height: clamp(160px, 22vw, 230px);
+  }
+
+  /* Flèche centrale */
+  .boucles-arrow {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 8px; padding-top: 20px;
+  }
+
+  .arrow-txt {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: clamp(11px, 1.4vw, 14px);
+    color: var(--cognac); text-align: center; max-width: 80px; line-height: 1.6;
+  }
+
+  .arrow-line {
+    width: 2px; height: 50px;
+    background: linear-gradient(to bottom, var(--rouge), var(--vert));
+    border-radius: 2px; opacity: 0.5;
+  }
+
+  /* Légende émotions boucles */
+  .legende-wrap {
+    max-width: 820px; margin: 0 auto 32px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+
+  .legende-block {
+    background: white; border-radius: 2px; padding: 16px 18px;
+    border-top: 3px solid var(--lb-color);
+  }
+
+  .legende-block h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px; font-weight: 600;
+    color: var(--lb-color); margin-bottom: 10px;
+  }
+
+  .legende-item {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(0,0,0,.05);
+    font-size: 12px; color: #6a5545;
+  }
+
+  .legende-item:last-child { border-bottom: none; }
+
+  .legende-item .em-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px; font-weight: 400;
+  }
+
+  .legende-item .em-score {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; font-weight: 600;
+    color: var(--lb-color);
+  }
+
+  /* Réflexion */
+  .reflection-grid {
+    max-width: 820px; margin: 0 auto 40px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+
+  .reflection-card {
+    background: white; border-radius: 2px; padding: 16px 18px 18px;
+    border-top: 3px solid var(--card-color);
+  }
+  .reflection-card label {
+    display: block; font-size: 9px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--card-color); margin-bottom: 10px;
+  }
+  .write-line { width: 100%; height: 1px; background: #e0d5c5; margin: 10px 0; }
+
+  /* Footer */
+  footer {
+    text-align: center; margin-top: 44px; padding-top: 22px;
+    border-top: 1px solid rgba(160,82,45,.15);
+  }
+  .tagline {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 16px; color: var(--cognac); margin-bottom: 6px;
+  }
+  .footer-brand {
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #b09880; font-weight: 300;
+  }
+
+  .print-btn {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--vert); color: white; border: none;
+    border-radius: 50px; padding: 11px 22px;
+    font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(58,107,62,.35); z-index: 100;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .print-btn:hover { background: #2e5532; transform: translateY(-2px); }
+
+  @media (max-width: 600px) {
+    .emotion-row { grid-template-columns: 140px 1fr 28px; gap: 8px; }
+    .legende-wrap, .reflection-grid { grid-template-columns: 1fr; }
+    .boucles-arrow { padding-top: 0; }
+  }
+  @media print {
+    .print-btn, .tabs, .voir-boucles-btn { display: none; }
+    .panel { display: block !important; }
+    body { background: white; padding: 8mm; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">L'Ess<span style="display:inline-block;transform:scaleX(-1);color:var(--terra)">e</span>nce de Soi en Jeu</div>
+  <h1>Mon <em>état des lieux</em> émotionnel</h1>
+  <div class="ornament"><span>◈</span></div>
+  <p class="subtitle">Diagnostic · Fitness Émotionnel · Autonomie Intérieure</p>
+</header>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('sliders')">① État des lieux</button>
+  <button class="tab-btn" onclick="showTab('boucles')">② Mes boucles</button>
+</div>
+
+<!-- ════════════════════════════════════
+     PANEL 1 : SLIDERS
+════════════════════════════════════ -->
+<div class="panel active" id="panel-sliders">
+
+  <div class="section-block">
+    <div class="section-title" style="color: var(--vert)">✦ Mes muscles émotionnels</div>
+    <p class="section-intro">Pour chaque émotion, évalue ton niveau ressenti aujourd'hui, de 0 à 10.</p>
+    <div id="positives"></div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-title" style="color: var(--rouge)">✦ Mes émotions à transformer</div>
+    <p class="section-intro">Ces émotions sont des informations, pas des vérités.</p>
+    <div id="negatives"></div>
+  </div>
+
+  <button class="voir-boucles-btn" onclick="showTab('boucles')">Voir mes boucles →</button>
+</div>
+
+<!-- ════════════════════════════════════
+     PANEL 2 : BOUCLES
+════════════════════════════════════ -->
+<div class="panel" id="panel-boucles">
+
+  <div class="boucles-scene">
+    <!-- BIEN-ÊTRE en premier -->
+    <div class="boucle-wrap">
+      <div class="boucle-title bien">Muscle du bien-être</div>
+      <canvas class="boucle-canvas" id="canvas-bien" width="420" height="230"></canvas>
+    </div>
+
+    <!-- FLÈCHE -->
+    <div class="boucles-arrow">
+      <div class="arrow-txt">Choisir<br>ton terrain<br>de jeu</div>
+      <div class="arrow-line"></div>
+    </div>
+
+    <!-- MAL-ÊTRE -->
+    <div class="boucle-wrap">
+      <div class="boucle-title mal">Muscle du mal-être</div>
+      <canvas class="boucle-canvas" id="canvas-mal" width="420" height="230"></canvas>
+    </div>
+  </div>
+
+  <!-- LÉGENDE SCORES -->
+  <div class="legende-wrap" id="legende-wrap"></div>
+
+  <!-- RÉFLEXION -->
+  <div class="reflection-grid">
+    <div class="reflection-card" style="--card-color: #1a1a1a">
+      <label>Dans quelle boucle je me retrouve le plus ?</label>
+      <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+    </div>
+    <div class="reflection-card" style="--card-color: var(--vert)">
+      <label>L'émotion du bien-être que je veux activer</label>
+      <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+    </div>
+    <div class="reflection-card" style="--card-color: var(--rouge)">
+      <label>Ce que mon émotion négative dominante me dit</label>
+      <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+    </div>
+    <div class="reflection-card" style="--card-color: var(--or)">
+      <label>Mon intention à la fin de cette formation</label>
+      <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p class="tagline">"Kiffe ta vie avant qu'elle ne te quitte."</p>
+  <p class="footer-brand">L'Ess<span style="display:inline-block;transform:scaleX(-1);color:var(--terra)">e</span>nce de Soi en Jeu · Chantal Brochard · Coach</p>
+</footer>
+
+<button class="print-btn" onclick="window.print()">⊕ Imprimer</button>
+
+<script>
+/* ══════════════════════════════════════════════
+   DONNÉES
+══════════════════════════════════════════════ */
+const positives = [
+  { name: "Enthousiasme",    sub: "énergie yin · féminine",       color: "#b5652a" },
+  { name: "Certitude",       sub: "je sais où je vais",           color: "#3a6b3e" },
+  { name: "Détermination",   sub: "énergie yang · masculine",     color: "#3a6b3e" },
+  { name: "Joie",            sub: "émotion noble · état gamma",   color: "#d4a843" },
+  { name: "Dépassement",     sub: "sortir de sa zone",            color: "#a0522d" },
+  { name: "Fierté",          sub: "socle de la pyramide",         color: "#a0522d" },
+  { name: "Estime de soi",   sub: "amour et respect de soi",      color: "#7eb8c4" },
+  { name: "Confiance en soi",sub: "traverser le jugement",        color: "#7eb8c4" },
+  { name: "Persévérance",    sub: "tenir dans la durée",          color: "#7a9e6f" },
+  { name: "Sérénité",        sub: "émotion yin · mental au repos",color: "#8b7bb5" },
+  { name: "Calme",           sub: "cœur ouvert · foi en la vie",  color: "#8b7bb5" },
+  { name: "Inspiration",     sub: "canal relié à l'âme",          color: "#9b59b6" },
+  { name: "Plénitude",       sub: "état de grâce intérieure",     color: "#d4a843" },
+  { name: "Gratitude",       sub: "taux vibratoire maximum",      color: "#c0922a" },
+];
+
+const negatives = [
+  // Action bloquée
+  { name: "Colère",                    sub: "énergie mal dirigée",              color: "#c0392b" },
+  { name: "Ressentiment",              sub: "colère retenue",                   color: "#e74c3c" },
+  { name: "Frustration",               sub: "besoin non entendu",               color: "#e67e22" },
+  { name: "Anxiété",                   sub: "peur projetée",                    color: "#d35400" },
+  // Effondrement intérieur
+  { name: "Culpabilité",               sub: "regard sévère sur soi",            color: "#8e44ad" },
+  { name: "Honte",                     sub: "je ne suis pas assez",             color: "#6c3483" },
+  { name: "Tristesse",                 sub: "perte · deuil",                    color: "#5d6d7e" },
+  { name: "Se sous-estimer",           sub: "identité blessée",                 color: "#7f8c8d" },
+  // Pivot central
+  { name: "Peur",                      sub: "pivot · signal de protection",     color: "#2c3e50" },
+  { name: "Impuissance",               sub: "pivot · perte de contrôle",        color: "#1a252f" },
+  // Lien / connexion
+  { name: "Incapacité à se sentir aimé", sub: "lien · blessure de réception",  color: "#a93226" },
+  { name: "Incapacité à aimer",        sub: "lien · blessure de don",           color: "#922b21" },
+];
+
+// Structure exacte des deux boucles
+const bouclesBien = {
+  haut:  ["Certitude", "Détermination"],
+  bas:   ["Joie", "Enthousiasme"],
+  pivot: "Gratitude",
+  labelHaut: "yang · masculin",
+  labelBas:  "yin · féminin",
+};
+const bouclesMal = {
+  haut:  ["Colère", "Frustration"],
+  bas:   ["Culpabilité", "Impuissance"],
+  pivot: "Peur",
+  labelHaut: "action bloquée",
+  labelBas:  "effondrement",
+};
+
+// Scores globaux
+const scores = { pos: {}, neg: {} };
+
+/* ══════════════════════════════════════════════
+   BUILD SLIDERS
+══════════════════════════════════════════════ */
+function buildSliders(data, containerId, group) {
+  const container = document.getElementById(containerId);
+  data.forEach((e, i) => {
+    const id = `sl-${group}-${i}`;
+    scores[group][e.name] = 5;
+    const row = document.createElement('div');
+    row.className = 'emotion-row';
+    row.innerHTML = `
+      <div class="emotion-label" style="--label-color:${e.color}">
+        ${e.name}<span class="sub">${e.sub}</span>
+      </div>
+      <div>
+        <input type="range" id="${id}" min="0" max="10" value="5"
+          style="--track-color:${e.color};--val:50%"
+          data-group="${group}" data-name="${e.name}"
+          oninput="onSlider(this)">
+        <div class="ticks">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<span>${n}</span>`).join('')}</div>
+      </div>
+      <div class="score-badge" id="badge-${id}" style="color:${e.color}">5</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function onSlider(input) {
+  const val = +input.value;
+  const pct = val * 10;
+  input.style.setProperty('--val', pct + '%');
+  document.getElementById('badge-' + input.id).textContent = val;
+  scores[input.dataset.group][input.dataset.name] = val;
+}
+
+buildSliders(positives, 'positives', 'pos');
+buildSliders(negatives, 'negatives', 'neg');
+
+/* ══════════════════════════════════════════════
+   TABS
+══════════════════════════════════════════════ */
+function showTab(tab) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  document.querySelectorAll('.tab-btn')[tab === 'sliders' ? 0 : 1].classList.add('active');
+  if (tab === 'boucles') {
+    buildLegende();
+    requestAnimationFrame(() => {
+      drawBoucle8('canvas-bien', bouclesBien, scores.pos, '#3a6b3e', '#d4a843', bouclesBien.labelHaut, bouclesBien.labelBas);
+      drawBoucle8('canvas-mal',  bouclesMal,  scores.neg, '#1a1a1a', '#c0392b', bouclesMal.labelHaut,  bouclesMal.labelBas);
+    });
+  }
+}
+
+/* ══════════════════════════════════════════════
+   LÉGENDE
+══════════════════════════════════════════════ */
+function buildLegende() {
+  const wrap = document.getElementById('legende-wrap');
+  wrap.innerHTML = '';
+
+  // Bloc bien-être en premier
+  const bienNames = [...bouclesBien.haut, ...bouclesBien.bas];
+  const bBien = document.createElement('div');
+  bBien.className = 'legende-block';
+  bBien.style.setProperty('--lb-color', '#3a6b3e');
+  bBien.innerHTML = `<h4>Muscle du bien-être</h4>` +
+    bienNames.map(name => {
+      const color = getColor(name);
+      return `<div class="legende-item">
+        <span class="em-name">${name}</span>
+        <span class="em-score" style="color:${color}">${scores.pos[name] ?? 5}/10</span>
+      </div>`;
+    }).join('');
+  wrap.appendChild(bBien);
+
+  // Bloc mal-être ensuite
+  const malNames = [...bouclesMal.haut, ...bouclesMal.bas];
+  const bMal = document.createElement('div');
+  bMal.className = 'legende-block';
+  bMal.style.setProperty('--lb-color', '#1a1a1a');
+  bMal.innerHTML = `<h4>Boucle du mal-être</h4>` +
+    malNames.map(name => {
+      const color = getColor(name);
+      return `<div class="legende-item">
+        <span class="em-name">${name}</span>
+        <span class="em-score" style="color:${color}">${scores.neg[name] ?? 5}/10</span>
+      </div>`;
+    }).join('');
+  wrap.appendChild(bMal);
+}
+
+/* ══════════════════════════════════════════════
+   SCORES MOYENNES
+══════════════════════════════════════════════ */
+function avg(arr) { return arr.reduce((a,b)=>a+b,0)/arr.length; }
+
+/* ══════════════════════════════════════════════
+   LEMNISCATE DE BERNOULLI (∞ couché)
+   Paramétrique : x = a·cos(t)/(1+sin²(t))
+                  y = a·sin(t)·cos(t)/(1+sin²(t))
+   Lobe GAUCHE  → t ∈ [π/2 , 3π/2]  → émotions "haut" (yang/action)
+   Lobe DROIT   → t ∈ [-π/2, π/2]   → émotions "bas"  (yin/ressenti)
+   Croisement   → t = 0, π           → point central
+══════════════════════════════════════════════ */
+
+function getColor(name) {
+  return ([...positives,...negatives].find(e=>e.name===name)||{}).color||'#888';
+}
+
+/* Point sur le lemniscate */
+function lp(cx, cy, a, t) {
+  const s = Math.sin(t), c = Math.cos(t), d = 1 + s*s;
+  return { x: cx + a*c/d, y: cy + a*s*c/d };
+}
+
+/* Tracé complet du lemniscate */
+function strokeLemn(ctx, cx, cy, a, color, lw, alpha) {
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.globalAlpha = alpha;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  for (let i=0; i<=400; i++) {
+    const t = (i/400)*2*Math.PI;
+    const p = lp(cx,cy,a,t);
+    i===0 ? ctx.moveTo(p.x,p.y) : ctx.lineTo(p.x,p.y);
+  }
+  ctx.stroke(); ctx.restore();
+}
+
+/* Arc coloré sur un segment du lemniscate, épaisseur ∝ score */
+function arcLemn(ctx, cx, cy, a, tFrom, tTo, color, ratio) {
+  if (ratio < 0.02) return;
+  const steps = 80;
+  const lw = 5 + ratio * 28;
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineWidth = lw;
+  ctx.globalAlpha = 0.2 + ratio * 0.7;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  // On ne couvre qu'une fraction ratio de l'arc (centré sur le milieu)
+  const mid = (tFrom + tTo) / 2;
+  const half = ((tTo - tFrom) / 2) * ratio;
+  const s = mid - half, e = mid + half;
+  for (let i=0; i<=steps; i++) {
+    const t = s + (i/steps)*(e-s);
+    const p = lp(cx,cy,a,t);
+    i===0 ? ctx.moveTo(p.x,p.y) : ctx.lineTo(p.x,p.y);
+  }
+  ctx.stroke(); ctx.restore();
+}
+
+/* Label positionné CLAIREMENT à l'extérieur du lobe */
+function labelLemn(ctx, cx, cy, a, name, score, color, tMid) {
+  // Point sur la courbe
+  const p = lp(cx, cy, a, tMid);
+  // Vecteur du centre vers le point → pousse VERS L'EXTÉRIEUR du lobe
+  const dx = p.x - cx, dy = p.y - cy;
+  const dist = Math.sqrt(dx*dx + dy*dy) || 1;
+  // On place le label à l'extérieur de la courbe avec un offset fixe
+  const offset = a * 0.32 + 12;
+  const lx = p.x + (dx/dist) * offset;
+  const ly = p.y + (dy/dist) * offset;
+
+  const alpha = Math.min(0.4 + score * 0.06, 1);
+  const fs = Math.round(12 + score * 0.4);
+
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.textAlign = lx < cx - 10 ? 'right' : lx > cx + 10 ? 'left' : 'center';
+  ctx.textBaseline = 'middle';
+
+  // Fond blanc semi-transparent pour lisibilité
+  ctx.font = `400 ${fs}px "Cormorant Garamond"`;
+  const tw = ctx.measureText(name).width;
+  ctx.globalAlpha = alpha * 0.7;
+  ctx.fillStyle = 'rgba(245,239,228,0.85)';
+  ctx.fillRect(
+    lx - (ctx.textAlign==='center'?tw/2:ctx.textAlign==='right'?tw:0) - 4,
+    ly - fs - 2, tw + 8, fs*2 + 16
+  );
+
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.font = `600 ${fs}px "Cormorant Garamond"`;
+  ctx.fillText(name, lx, ly - 5);
+  ctx.font = `300 ${fs-2}px "Jost"`;
+  ctx.fillStyle = color;
+  ctx.globalAlpha = alpha * 0.8;
+  ctx.fillText(`${score} / 10`, lx, ly + 10);
+  ctx.restore();
+}
+
+function drawBoucle8(canvasId, structure, scoreMap, baseColor, accentColor, labelG, labelD) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  const cx = W/2, cy = H/2;
+  const a  = W * 0.36;
+
+  /* 1. Fond gris */
+  strokeLemn(ctx, cx, cy, a, '#ddd5c5', 8, 0.45);
+
+  /* 2. Arcs colorés dans chaque lobe
+     Lobe GAUCHE  → t ∈ [π/2 … 3π/2]
+     Lobe DROIT   → t ∈ [-π/2 … π/2]  */
+  const lobeG = [Math.PI/2,   3*Math.PI/2];
+  const lobeD = [-Math.PI/2,  Math.PI/2  ];
+
+  const nG = structure.haut.length;
+  const nD = structure.bas.length;
+
+  structure.haut.forEach((name, i) => {
+    const score = scoreMap[name] ?? 5;
+    const tFrom = lobeG[0] + (i/nG)*(lobeG[1]-lobeG[0]);
+    const tTo   = lobeG[0] + ((i+1)/nG)*(lobeG[1]-lobeG[0]);
+    arcLemn(ctx, cx, cy, a, tFrom, tTo, getColor(name), score/10);
+  });
+
+  structure.bas.forEach((name, i) => {
+    const score = scoreMap[name] ?? 5;
+    const tFrom = lobeD[0] + (i/nD)*(lobeD[1]-lobeD[0]);
+    const tTo   = lobeD[0] + ((i+1)/nD)*(lobeD[1]-lobeD[0]);
+    arcLemn(ctx, cx, cy, a, tFrom, tTo, getColor(name), score/10);
+  });
+
+  /* 3. Contour par-dessus */
+  strokeLemn(ctx, cx, cy, a, baseColor, 5, 0.9);
+
+  /* 4. Labels — positionnés aux angles clés du lobe, à l'extérieur */
+  // Lobe gauche : 2 émotions → angles π*0.75 et π*1.25 (haut/bas du lobe G)
+  const anglesG = nG === 2 ? [Math.PI*0.78, Math.PI*1.22] : [Math.PI];
+  structure.haut.forEach((name, i) => {
+    const score = scoreMap[name] ?? 5;
+    labelLemn(ctx, cx, cy, a, name, score, getColor(name), anglesG[i] ?? Math.PI);
+  });
+
+  // Lobe droit : 2 émotions → angles 0.25π et -0.25π (haut/bas du lobe D)
+  const anglesD = nD === 2 ? [-Math.PI*0.28, Math.PI*0.28] : [0];
+  structure.bas.forEach((name, i) => {
+    const score = scoreMap[name] ?? 5;
+    labelLemn(ctx, cx, cy, a, name, score, getColor(name), anglesD[i] ?? 0);
+  });
+
+  /* 5. Labels lobes sous la courbe */
+  ctx.save();
+  ctx.font = '300 9px "Jost"'; ctx.fillStyle = '#bbb';
+  ctx.textAlign = 'center';
+  ctx.fillText(labelG.toUpperCase(), cx - a*0.52, cy + 14);
+  ctx.fillText(labelD.toUpperCase(), cx + a*0.52, cy + 14);
+  ctx.restore();
+
+  /* 6. Point central — pivot nommé */
+  const allScores = [...structure.haut,...structure.bas].map(n=>scoreMap[n]??5);
+  const avgScore  = avg(allScores);
+  const pivotScore = scoreMap[structure.pivot] ?? 5;
+  const pr = 22 + pivotScore * 1.2;
+
+  // Cercle
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, pr, 0, 2*Math.PI);
+  ctx.fillStyle = accentColor; ctx.globalAlpha = 0.92; ctx.fill();
+  // Contour subtil
+  ctx.strokeStyle = 'white'; ctx.lineWidth = 2; ctx.globalAlpha = 0.4; ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  // Nom du pivot (ex: "Peur" ou "Gratitude")
+  ctx.font = `600 ${Math.round(10 + pivotScore * 0.5)}px "Cormorant Garamond"`;
+  ctx.fillStyle = 'white'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(structure.pivot, cx, cy - 6);
+
+  // Score du pivot
+  ctx.font = `300 9px "Jost"`;
+  ctx.globalAlpha = 0.85;
+  ctx.fillText(`${pivotScore}/10`, cx, cy + 8);
+  ctx.restore();
+}
+</script>
+</body>
+</html>
